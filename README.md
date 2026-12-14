@@ -75,6 +75,10 @@ AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `adm
 アイコンと起動画面は `assets/` の元画像（`node scripts/make-icons.js` で作成）から `npx @capacitor/assets generate --android` で生成しています。
 
 ストアの掲載文とスクリーンショットは `docs/store/` にあります。
+Google Play の 15 言語（ja-JP, en-US, es-419, pt-BR, de-DE, fr-FR, it-IT, ko-KR, zh-TW, id, ru-RU, vi, tr-TR, th, ar）のストア画像は
+`fastlane/metadata/android/<言語>/images/` にあります（`phoneScreenshots/1〜4.png` 1080×1920、`featureGraphic.png` 1024×500）。
+ゲーム画面は ja-JP だけ日本語版、ほかは英語版で、その言語のキャプションの帯を入れています。フィーチャーグラフィックのタイトルは Google Play に登録済みのものです。
+作り直すときは `npm run build:app` のあと `FONT_DIR=<Noto フォントのフォルダ> node scripts/play-store-images.js`（使うフォントはスクリプトの先頭に記載）。
 
 ## ファイル
 
