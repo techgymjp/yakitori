@@ -44,6 +44,8 @@ by the terms above:
   See fonts/OFL-DelaGothicOne.txt.
 - Zen Maru Gothic (fonts/ZenMaruGothic-*.woff2) — SIL Open Font License 1.1.
   See fonts/OFL-ZenMaruGothic.txt.
+- Noto Sans, Noto Sans KR, Noto Sans TC, Noto Sans Thai, Noto Sans Arabic (fonts/NotoSans*.woff2)
+  — SIL Open Font License 1.1. See fonts/OFL-NotoSans.txt.
 
 The Android app also uses Capacitor and @capacitor-community/admob (MIT License), installed
 from npm at build time.

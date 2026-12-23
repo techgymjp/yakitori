@@ -20,7 +20,7 @@
 - 焦げた串は **下へフリック** で捨てればミスになりません。放っておくと燃え尽きてミス
 - ミス 5 回で閉店（ゲームオーバー）。売上 50 点ごとに焼けるのが速くなります
 - 指ごとに別々に串をつかめるので、両手の親指で遊べます
-- 日本語と英語に対応（端末の言語で自動選択。トップ画面・結果画面のボタンで切り替え。`?lang=en` / `?lang=ja` でも指定可）
+- 15 言語に対応（日本語・英語・スペイン語・ポルトガル語・ドイツ語・フランス語・イタリア語・韓国語・中国語（繁体字）・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語）。端末の言語で自動選択し、トップ画面・結果画面の一覧で切り替え（`?lang=ko` などでも指定可）。アラビア語は右から左の表示。文言は `lang/<言語>.js`
 - 結果画面からシェアできます（シェア文には紹介記事 https://techgym.jp/column/claude-code-game-yakitori/ が入ります）
 - ベスト記録は端末に保存されます
 - Web 版のトップ画面と「あそびかた」に、Android アプリ版（Google Play）へのリンク（新しいタブで開く）。アプリの中には入れていません（下記）
@@ -49,7 +49,8 @@
 - 戻るボタン: プレイ中はひと休み（ひと休み中なら再開）、あそびかたではトップへ、トップ・結果画面ではアプリを終了
 - 別アプリに切り替えると自動でひと休みして音を止める（画面右上の ⏸ ボタン、PC では P / Esc キーでもひと休み）
 - シェアは Android の共有メニュー
-- フォント（Dela Gothic One・Zen Maru Gothic）は画面で使う文字だけに絞って同梱（`fonts/`。文言を変えたら `python3 scripts/subset-fonts.py`）
+- フォント（Dela Gothic One・Zen Maru Gothic、韓国語・中国語（繁体字）・タイ語・アラビア語・ベトナム語・トルコ語用の Noto Sans）は画面で使う文字だけに絞って同梱（`fonts/`。文言を変えたら `python3 scripts/subset-fonts.py`）
+- アプリ名は端末の言語に合わせて表示（`android/app/src/main/res/values-<言語>/strings.xml`。対応していない言語では英語の Yakitori）
 - 広告（AdMob）
   - バナー: トップ・あそびかた・ひと休み・結果画面の下中央（プレイ中は網の串と重なるので出さない）
   - 全画面広告（インタースティシャル）: 「開店」（トップ・あそびかたから）、「トップへ」（あそびかた・ひと休み・結果画面から）、結果画面の「もう一度」、ひと休みからの「再開」のたびに毎回
@@ -76,8 +77,8 @@ AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `adm
 
 ストアの掲載文とスクリーンショットは `docs/store/` にあります。
 Google Play の 15 言語（ja-JP, en-US, es-419, pt-BR, de-DE, fr-FR, it-IT, ko-KR, zh-TW, id, ru-RU, vi, tr-TR, th, ar）のストア画像は
-`fastlane/metadata/android/<言語>/images/` にあります（`phoneScreenshots/1〜4.png` 1080×1920、`featureGraphic.png` 1024×500）。
-ゲーム画面は ja-JP だけ日本語版、ほかは英語版で、その言語のキャプションの帯を入れています。フィーチャーグラフィックのタイトルは Google Play に登録済みのものです。
+`docs/store/play/<言語>/` にあります（`screenshots/1〜5.jpg` 1080×1920、`feature-graphic.png` 1024×500）。techgymjp/play-publisher の「Upload store listing」がここを読みます。
+スクリーンショットは、その言語に切り替えたゲーム画面の上に、その言語の見出しの帯を入れています。フィーチャーグラフィックのタイトルは Google Play に登録済みのものです。
 作り直すときは `npm run build:app` のあと `FONT_DIR=<Noto フォントのフォルダ> node scripts/play-store-images.js`（使うフォントはスクリプトの先頭に記載）。
 
 ## ファイル
@@ -87,6 +88,7 @@ Google Play の 15 言語（ja-JP, en-US, es-419, pt-BR, de-DE, fr-FR, it-IT, ko
 | `index.html` | ゲーム本体（画面・串・判定・BGM・日本語 / 英語の文言） |
 | `ads.js` | 広告（Android アプリのときだけ動く） |
 | `*.mp3` | 効果音・焼ける音 |
+| `lang/` | 15 言語の文言（`lang/<言語>.js`） |
 | `fonts/` | 同梱フォント（SIL Open Font License） |
 | `android/` | Android アプリのプロジェクト（Capacitor） |
 | `scripts/` | Web ファイルのコピー・アイコン作成・フォントの絞り込み |

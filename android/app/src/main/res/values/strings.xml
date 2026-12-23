@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">さんきゅうやきとり</string>
-    <string name="title_activity_main">さんきゅうやきとり</string>
+    <!-- 既定（対応していない言語の端末）は英語の名前。日本語は values-ja、ほかの言語は values-<言語> -->
+    <string name="app_name">Yakitori</string>
+    <string name="title_activity_main">Thank You Yakitori</string>
     <string name="package_name">jp.techgym.yakitori</string>
     <string name="custom_url_scheme">jp.techgym.yakitori</string>
     <!-- Google AdMob のアプリ ID（AdMob の「さんきゅうやきとり」Android） -->

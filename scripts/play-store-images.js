@@ -1,9 +1,10 @@
-// Google Play のストア画像を 15 言語分作る（スクリーンショット 4 枚 + フィーチャーグラフィック）。
-//   出力: fastlane/metadata/android/<locale>/images/phoneScreenshots/1.png … 4.png（1080×1920）
-//         fastlane/metadata/android/<locale>/images/featureGraphic.png（1024×500）
-// ゲーム画面は ja-JP だけ日本語版、それ以外は英語版（ゲームは日本語と英語に対応）。
-// 画面の上に、その言語の短いキャプションの帯を入れる。フィーチャーグラフィックには、
-// Google Play に登録済みのその言語のタイトルを入れる（下の TITLES。2026-12-14 に Google Play のストアページから取得）。
+// Google Play のストア画像を 15 言語分作る（スクリーンショット 5 枚 + フィーチャーグラフィック）。
+//   出力: docs/store/play/<locale>/screenshots/1.jpg … 5.jpg（1080×1920、JPEG）
+//         docs/store/play/<locale>/feature-graphic.png（1024×500、透過なし）
+//   techgymjp/play-publisher の「Upload store listing」がこの置き場所を読む。
+// ゲーム画面は、その言語に切り替えたゲームを撮る（ゲームは 15 言語に対応）。
+// 画面の上に、その言語の短い見出しの帯を入れる（1 枚目は一番の見どころで、文字を大きく）。
+// フィーチャーグラフィックには、Google Play に登録済みのその言語のタイトルを入れる（下の TITLES。2026-12-14 に Google Play のストアページから取得）。
 //
 // 使い方: npm run build:app && FONT_DIR=<Noto フォントのフォルダ> node scripts/play-store-images.js
 //   FONT_DIR には NotoSans.ttf / NotoSansJP.ttf / NotoSansKR.ttf / NotoSansTC.ttf / NotoSansArabic.ttf / NotoSansThai.ttf
@@ -13,7 +14,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const root = path.join(__dirname, '..');
-const outRoot = path.join(root, 'fastlane', 'metadata', 'android');
+const outRoot = path.join(root, 'docs', 'store', 'play');
 const gameUrl = 'file://' + path.join(root, 'www', 'index.html');
 const FONT_DIR = process.env.FONT_DIR;
 if (!FONT_DIR || !fs.existsSync(path.join(FONT_DIR, 'NotoSans.ttf'))) {
@@ -40,24 +41,28 @@ const TITLES = {
   'ar': 'شواية ياكيتوري: طبخ ASMR',
 };
 
-// キャプション（1 枚 1 文）。1: トップ画面 2: 網の上の串 3: あそびかた（お品書き） 4: 結果画面
+// 見出し（1 枚 1 文）。1: プレイ中（金色のメーターで「ありがとう」） 2: 焦げた串を捨てる 3: あそびかた（お品書き） 4: 結果画面 5: トップ画面
+// 各言語で、このジャンルの検索によく使われる語（焼き鳥・料理ゲーム・グリルなど）を自然に入れる。ゲームにあることだけを書く
 const CAPTIONS = {
-  'ja-JP': ['炭火の焼き鳥屋さんを切り盛りしよう', 'メーターが金色になったら上へフリック', '焼き時間がちがう5種類の串', '本日の売上と称号をチェック'],
-  'en-US': ['Run your own charcoal yakitori stand', 'Flick up when the meter turns gold', 'Five skewers, each with its own grill time', "See today's sales and your rank"],
-  'es-419': ['Atiende tu propio puesto de yakitori', 'Desliza hacia arriba cuando el medidor esté dorado', 'Cinco brochetas con distinto tiempo de asado', 'Mira las ventas del día y tu rango'],
-  'pt-BR': ['Comande sua própria barraca de yakitori', 'Deslize para cima quando o medidor ficar dourado', 'Cinco espetinhos, cada um com seu tempo de grelha', 'Veja as vendas do dia e sua classificação'],
-  'de-DE': ['Führe deinen eigenen Yakitori-Stand', 'Wische nach oben, wenn die Anzeige golden ist', 'Fünf Spieße mit unterschiedlicher Grillzeit', 'Sieh dir den Tagesumsatz und deinen Rang an'],
-  'fr-FR': ['Tenez votre propre stand de yakitori', 'Glissez vers le haut quand la jauge devient dorée', 'Cinq brochettes, chacune avec son temps de cuisson', 'Découvrez les ventes du jour et votre rang'],
-  'it-IT': ['Gestisci il tuo chiosco di yakitori', "Scorri verso l'alto quando l'indicatore diventa dorato", 'Cinque spiedini, ognuno con il suo tempo di cottura', 'Guarda gli incassi del giorno e il tuo grado'],
-  'ko-KR': ['숯불 야키토리 가게를 운영해 보세요', '게이지가 금색이 되면 위로 튕기세요', '굽는 시간이 다른 5가지 꼬치', '오늘의 매출과 칭호를 확인하세요'],
-  'zh-TW': ['經營你的炭火烤雞串小店', '量表變成金色時往上滑', '五種烤串，燒烤時間各不相同', '查看今日營業額與稱號'],
-  'id': ['Kelola kedai yakitori arang milikmu', 'Usap ke atas saat meteran berwarna emas', 'Lima jenis sate, waktu panggang berbeda-beda', 'Lihat penjualan hari ini dan peringkatmu'],
-  'ru-RU': ['Управляйте своей якитори-закусочной', 'Смахните вверх, когда шкала станет золотой', 'Пять видов шашлычков с разным временем жарки', 'Узнайте выручку за день и свой ранг'],
-  'vi': ['Điều hành quầy yakitori nướng than của bạn', 'Vuốt lên khi thanh đo chuyển sang màu vàng', 'Năm loại xiên, mỗi loại nướng một thời gian riêng', 'Xem doanh thu hôm nay và danh hiệu của bạn'],
-  'tr-TR': ['Kendi yakitori tezgâhını işlet', 'Gösterge altın rengine dönünce yukarı kaydır', 'Her biri farklı pişme süresine sahip beş şiş', 'Günün satışlarını ve unvanını gör'],
-  'th': ['บริหารร้านยากิโทริเตาถ่านของคุณเอง', 'ปัดขึ้นเมื่อเกจเปลี่ยนเป็นสีทอง', 'ไม้เสียบ 5 แบบ เวลาย่างไม่เหมือนกัน', 'ดูยอดขายวันนี้และระดับของคุณ'],
-  'ar': ['أدِر كشك الياكيتوري الخاص بك', 'اسحب للأعلى عندما يصبح المؤشر ذهبيًا', 'خمسة أنواع من الأسياخ لكل منها وقت شواء مختلف', 'شاهد مبيعات اليوم ورتبتك'],
+  'ja-JP': ['焼き鳥を焼き加減ぴったりで！', '焦げた串は下へフリックで捨てる', '焼き時間がちがう5種類の串', '売上で称号アップ', '焼き鳥屋さんの料理ゲーム'],
+  'en-US': ['Grill yakitori just right!', 'Flick burnt skewers away', '5 skewers, 5 grill times', 'Earn ranks with your sales', 'A Japanese food cooking game'],
+  'es-419': ['¡Asa yakitori en su punto!', 'Desliza y tira las brochetas quemadas', '5 brochetas, 5 tiempos de asado', 'Sube de rango con tus ventas', 'Juego de cocina de comida japonesa'],
+  'pt-BR': ['Asse yakitori no ponto certo!', 'Jogue fora os espetinhos queimados', '5 espetinhos, 5 tempos de grelha', 'Suba de nível com suas vendas', 'Jogo de culinária japonesa'],
+  'de-DE': ['Yakitori perfekt grillen!', 'Verbrannte Spieße einfach wegwischen', '5 Spieße, 5 Grillzeiten', 'Mit deinem Umsatz im Rang aufsteigen', 'Kochspiel mit japanischem Essen'],
+  'fr-FR': ['Des yakitoris grillés à point !', 'Jetez les brochettes brûlées d’un geste', '5 brochettes, 5 temps de cuisson', 'Montez en grade avec vos ventes', 'Jeu de cuisine japonaise'],
+  'it-IT': ['Yakitori grigliati al punto giusto!', 'Butta via gli spiedini bruciati', '5 spiedini, 5 tempi di cottura', 'Sali di grado con gli incassi', 'Gioco di cucina giapponese'],
+  'ko-KR': ['야키토리를 딱 알맞게 굽자!', '탄 꼬치는 아래로 휙 버리기', '굽는 시간이 다른 꼬치 5종', '매출로 칭호를 올리자', '일본 꼬치구이 요리 게임'],
+  'zh-TW': ['把烤雞串烤得剛剛好！', '烤焦的串往下滑丟掉', '5 種烤串，燒烤時間各不同', '用營業額提升稱號', '日式燒烤料理遊戲'],
+  'id': ['Panggang yakitori pas matangnya!', 'Buang sate gosong dengan sekali usap', '5 jenis sate, 5 waktu panggang', 'Naikkan peringkat dengan penjualan', 'Game memasak makanan Jepang'],
+  'ru-RU': ['Жарьте якитори в самый раз!', 'Подгоревшее — смахните вниз', '5 шашлычков — 5 времён жарки', 'Растите в ранге с выручкой', 'Кулинарная игра о японской еде'],
+  'vi': ['Nướng yakitori vừa tới!', 'Vuốt xuống bỏ xiên bị cháy', '5 loại xiên, 5 thời gian nướng', 'Thăng hạng nhờ doanh thu', 'Game nấu ăn món Nhật'],
+  'tr-TR': ['Yakitoriyi tam kıvamında pişir!', 'Yanan şişleri aşağı kaydırıp at', '5 şiş, 5 farklı pişme süresi', 'Satışlarınla unvan kazan', 'Japon yemeği pişirme oyunu'],
+  'th': ['ย่างยากิโทริให้ได้ที่พอดี!', 'ไม้ที่ไหม้ ปัดลงทิ้งได้', 'ไม้เสียบ 5 แบบ เวลาย่างต่างกัน', 'ไต่ระดับด้วยยอดขาย', 'เกมทำอาหารญี่ปุ่น'],
+  'ar': ['اشوِ الياكيتوري بإتقان!', 'تخلّص من الأسياخ المحترقة بسحبة', '5 أسياخ و5 أوقات شواء', 'ارتقِ في الرتبة بمبيعاتك', 'لعبة طبخ أكلات يابانية'],
 };
+// ストアの言語 → ゲームの言語
+const GAME_LANG = { 'ja-JP': 'ja', 'en-US': 'en', 'es-419': 'es', 'pt-BR': 'pt', 'de-DE': 'de', 'fr-FR': 'fr', 'it-IT': 'it',
+  'ko-KR': 'ko', 'zh-TW': 'zh-TW', id: 'id', 'ru-RU': 'ru', vi: 'vi', 'tr-TR': 'tr', th: 'th', ar: 'ar' };
 const LOCALES = Object.keys(TITLES);
 const RTL = new Set(['ar']);
 const HTML_LANG = { 'ja-JP': 'ja', 'ko-KR': 'ko', 'zh-TW': 'zh-Hant', th: 'th', ar: 'ar' };
@@ -73,26 +78,20 @@ const FAMILY = {
 };
 const family = (loc) => FAMILY[loc] || "'Noto Sans','Noto Sans JP'";
 
-// ---------- 1. ゲーム画面を撮る（日本語・英語 各 4 場面、1080×1620） ----------
+// ---------- 1. ゲーム画面を撮る（その言語で 5 場面、1080×1620） ----------
 async function captureGame(b, lang, dir) {
   const ctx = await b.newContext({ viewport: { width: 360, height: 540 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   const p = await ctx.newPage();
-  await p.goto(gameUrl + '?lang=' + lang);
+  await p.goto(gameUrl + '?lang=' + encodeURIComponent(lang) + '&t=' + Date.now());
   await p.evaluate(() => { try { localStorage.setItem('yakitori-best', '240'); } catch (e) {} renderBest(); });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(600);
   const shot = (n) => p.screenshot({ path: path.join(dir, `${lang}-${n}.png`) });
-
-  await shot(1); // トップ画面
-
-  await p.evaluate(() => { startGameWithSound(); });
-  await p.waitForTimeout(700);
-  await p.evaluate(() => {
-    game.spawnInterval = 1e9;
+  // 串を並べる（種類と焼き加減を指定）
+  const grill = (kinds, progress, setup) => p.evaluate(([kinds, progress, setup]) => {
+    game.paused = false; // 止めたままだと新しい串が出ない
     game.yakitoris.forEach((y) => y.element.remove());
     game.yakitoris = [];
-    const kinds = ['negima', 'tebasaki', 'tsukune', 'reba'];
-    const progress = { negima: 0.75, tebasaki: 0.85, tsukune: 0.45, reba: 0.15 };
     const orig = Math.random;
     kinds.forEach((k) => {
       const seq = [0, SKEWER_KEYS.indexOf(k) / SKEWER_KEYS.length + 0.01];
@@ -102,20 +101,32 @@ async function captureGame(b, lang, dir) {
     });
     Math.random = orig;
     game.yakitoris.forEach((y) => { y.cookTime = progress[y.typeKey] * y.targetTime; });
-    game.updateYakitoris(0);
-    game.score = 85; document.getElementById('score').textContent = '85';
-    game.misses = 1; renderLives(1, 5);
-    game.showReaction(T().good(skewerName(SKEWER_TYPES.tebasaki), 20), 'good', true);
-    document.getElementById('customer').textContent = '👨‍💼';
-    game.paused = true;
-  });
-  await p.waitForTimeout(400);
-  await shot(2); // 網の上の串
+    game.paused = false; game.updateYakitoris(0); game.paused = true;
+    game.score = setup.score; document.getElementById('score').textContent = String(setup.score);
+    game.misses = setup.misses; renderLives(setup.misses, 5);
+    if (setup.good) game.showReaction(T().good(skewerName(SKEWER_TYPES[setup.good]), SKEWER_TYPES[setup.good].points), 'good', true);
+    if (setup.burnt) game.showReaction(T().bad(skewerName(SKEWER_TYPES[setup.burnt]), true), 'bad', false);
+    document.getElementById('customer').textContent = setup.face;
+  }, [kinds, progress, setup]);
 
+  await p.evaluate(() => { startGameWithSound(); });
+  await p.waitForTimeout(700);
+  await p.evaluate(() => { game.spawnInterval = 1e9; });
+  // 1. 金色のメーターの串を出して「ありがとう」
+  await grill(['negima', 'tebasaki', 'tsukune', 'reba'], { negima: 0.75, tebasaki: 0.85, tsukune: 0.45, reba: 0.15 },
+    { score: 85, misses: 1, good: 'tebasaki', face: '👨‍💼' });
+  await p.waitForTimeout(400);
+  await shot(1);
+  // 2. 焦げた串（⬇ 捨てる）と、焦げを出されて怒るお客さん
+  await grill(['momo', 'tsukune', 'negima', 'tebasaki'], { momo: 0.8, tsukune: 1.25, negima: 0.5, tebasaki: 0.3 },
+    { score: 140, misses: 2, burnt: 'reba', face: '👴' });
+  await p.waitForTimeout(400);
+  await shot(2);
+  // 3. あそびかた（お品書き）
   await p.evaluate(() => { game.gameRunning = false; showScreen('howto'); });
   await p.waitForTimeout(300);
-  await shot(3); // あそびかた（お品書き）
-
+  await shot(3);
+  // 4. 結果画面（本日の売上）
   await p.evaluate(() => {
     showScreen('playing');
     game.gameRunning = true; game.paused = false;
@@ -123,7 +134,11 @@ async function captureGame(b, lang, dir) {
     game.gameOver();
   });
   await p.waitForTimeout(500);
-  await shot(4); // 結果画面
+  await shot(4);
+  // 5. トップ画面
+  await p.evaluate(() => { game.gameRunning = false; soundManager.stopAll(); document.getElementById('grill').innerHTML = ''; showScreen('title'); });
+  await p.waitForTimeout(300);
+  await shot(5);
   await ctx.close();
 }
 
@@ -162,7 +177,7 @@ async function compose(page, loc, n, gamePng, outFile) {
       while (el.getBoundingClientRect().height > 240 && size > 40) { size -= 2; band.style.fontSize = size + 'px'; }
     }
   }, minOneLine);
-  await page.screenshot({ path: outFile });
+  await page.screenshot({ path: outFile, type: 'jpeg', quality: 90 });
   fs.unlinkSync(tmp);
 }
 
@@ -210,22 +225,22 @@ async function featureGraphic(page, loc, outFile) {
 (async () => {
   const b = await chromium.launch();
   const work = fs.mkdtempSync(path.join(require('os').tmpdir(), 'yakitori-shots-'));
-  for (const lang of ['ja', 'en']) await captureGame(b, lang, work);
-
   const page = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const loc of LOCALES) {
-    const dir = path.join(outRoot, loc, 'images');
-    const shots = path.join(dir, 'phoneScreenshots');
+    const gameLang = GAME_LANG[loc];
+    await captureGame(b, gameLang, work);
+    const dir = path.join(outRoot, loc);
+    const shots = path.join(dir, 'screenshots');
     fs.rmSync(shots, { recursive: true, force: true });
     fs.mkdirSync(shots, { recursive: true });
-    const gameLang = loc === 'ja-JP' ? 'ja' : 'en';
-    for (let i = 1; i <= 4; i++) {
-      await compose(page, loc, { text: CAPTIONS[loc][i - 1], size: 64 }, path.join(work, `${gameLang}-${i}.png`), path.join(shots, `${i}.png`));
+    for (let i = 1; i <= CAPTIONS[loc].length; i++) {
+      // 1 枚目は一番の見どころ：文字を大きく
+      await compose(page, loc, { text: CAPTIONS[loc][i - 1], size: i === 1 ? 84 : 64 }, path.join(work, `${gameLang}-${i}.png`), path.join(shots, `${i}.jpg`));
     }
   }
   await page.setViewportSize({ width: 1024, height: 500 });
-  for (const loc of LOCALES) await featureGraphic(page, loc, path.join(outRoot, loc, 'images', 'featureGraphic.png'));
+  for (const loc of LOCALES) await featureGraphic(page, loc, path.join(outRoot, loc, 'feature-graphic.png'));
   await b.close();
   fs.rmSync(work, { recursive: true, force: true });
-  console.log(`wrote ${LOCALES.length} locales into fastlane/metadata/android/`);
+  console.log(`wrote ${LOCALES.length} locales into docs/store/play/`);
 })();

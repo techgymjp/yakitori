@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..');
 const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
-const items = ['index.html', 'ads.js', 'fonts', ...fs.readdirSync(root).filter((f) => f.endsWith('.mp3'))];
+const items = ['index.html', 'ads.js', 'fonts', 'lang', ...fs.readdirSync(root).filter((f) => f.endsWith('.mp3'))];
 for (const item of items) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
@@ -16,13 +16,16 @@ for (const item of items) {
 // ストアへのリンクなどがアプリに入っていると、審査で「隠した機能」に見えるため（iOS の Guideline 5.6）。
 // 取り除いたあとに play.google.com などが残っていたらビルドを止める
 if (process.env.APP_BUILD === '1') {
-  const file = path.join(out, 'index.html');
-  let html = fs.readFileSync(file, 'utf8');
-  html = html.replace(/[ \t]*<!-- web-only -->[\s\S]*?<!-- \/web-only -->[ \t]*\r?\n?/g, '');
-  html = html.replace(/[ \t]*\/\/ web-only:start[\s\S]*?\/\/ web-only:end[ \t]*\r?\n?/g, '');
-  html = html.replace(/[ \t]*\/\* web-only:start \*\/[\s\S]*?\/\* web-only:end \*\/[ \t]*\r?\n?/g, '');
-  fs.writeFileSync(file, html);
-  for (const f of ['index.html', 'ads.js']) {
+  const langFiles = fs.readdirSync(path.join(out, 'lang')).map((f) => path.join('lang', f));
+  for (const f of ['index.html', ...langFiles]) {
+    const file = path.join(out, f);
+    let text = fs.readFileSync(file, 'utf8');
+    text = text.replace(/[ \t]*<!-- web-only -->[\s\S]*?<!-- \/web-only -->[ \t]*\r?\n?/g, '');
+    text = text.replace(/[ \t]*\/\/ web-only:start[\s\S]*?\/\/ web-only:end[ \t]*\r?\n?/g, '');
+    text = text.replace(/[ \t]*\/\* web-only:start \*\/[\s\S]*?\/\* web-only:end \*\/[ \t]*\r?\n?/g, '');
+    fs.writeFileSync(file, text);
+  }
+  for (const f of ['index.html', 'ads.js', ...langFiles]) {
     const text = fs.readFileSync(path.join(out, f), 'utf8');
     const bad = ['play.google.com', 'apps.apple.com', 'web-only'].filter((w) => text.includes(w));
     if (bad.length) {
