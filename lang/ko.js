@@ -44,7 +44,7 @@
   "shareDialog": "결과 공유",
   "shareExt": " (연장 {n}회)",
   "shareFailed": "공유하지 못했어요",
-  "shareText": "땡큐 야키토리에서 오늘 매출 {score}점! [{rank}]{ext}\n꼬치가 알맞게 구워졌을 때 튕기는 게임 🍢 #ThankYouYakitori",
+  "shareText": "땡큐 야키토리에서 오늘 매출 {score}점! [{rank}]{ext}\n꼬치가 알맞게 구워졌을 때 튕기는 게임 🍢 #ThankYouYakitori #techgym",
   "shopName": "땡큐 야키토리",
   "skewers": {"reba": "닭간", "negima": "네기마", "momo": "닭다리살", "tsukune": "츠쿠네", "tebasaki": "닭날개"},
   "startBtn": "오픈",

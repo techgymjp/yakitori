@@ -44,7 +44,7 @@
   "shareDialog": "Ergebnis teilen",
   "shareExt": " (verlängert ×{n})",
   "shareFailed": "Teilen nicht möglich",
-  "shareText": "Ich habe bei Thank You Yakitori {score} Pkt. Umsatz gemacht! [{rank}]{ext}\nWische die Spieße, wenn sie genau richtig sind 🍢 #ThankYouYakitori",
+  "shareText": "Ich habe bei Thank You Yakitori {score} Pkt. Umsatz gemacht! [{rank}]{ext}\nWische die Spieße, wenn sie genau richtig sind 🍢 #ThankYouYakitori #techgym",
   "shopName": "Thank You Yakitori",
   "skewers": {"reba": "Leber", "negima": "Negima", "momo": "Keule", "tsukune": "Tsukune", "tebasaki": "Flügel"},
   "startBtn": "ÖFFNEN",

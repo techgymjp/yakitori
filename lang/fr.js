@@ -44,7 +44,7 @@
   "shareDialog": "Partager votre résultat",
   "shareExt": " (prolongé ×{n})",
   "shareFailed": "Partage impossible",
-  "shareText": "J’ai fait {score} pts de ventes dans Thank You Yakitori ! [{rank}]{ext}\nGlissez les brochettes quand elles sont cuites à point 🍢 #ThankYouYakitori",
+  "shareText": "J’ai fait {score} pts de ventes dans Thank You Yakitori ! [{rank}]{ext}\nGlissez les brochettes quand elles sont cuites à point 🍢 #ThankYouYakitori #techgym",
   "shopName": "Thank You Yakitori",
   "skewers": {"reba": "Foie", "negima": "Negima", "momo": "Cuisse", "tsukune": "Tsukune", "tebasaki": "Ailes"},
   "startBtn": "OUVRIR",

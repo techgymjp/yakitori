@@ -44,7 +44,7 @@
   "shareDialog": "Chia sẻ kết quả",
   "shareExt": " (gia hạn ×{n})",
   "shareFailed": "Không thể chia sẻ",
-  "shareText": "Doanh thu của mình ở Thank You Yakitori là {score} điểm! [{rank}]{ext}\nVuốt xiên khi nướng vừa tới 🍢 #ThankYouYakitori",
+  "shareText": "Doanh thu của mình ở Thank You Yakitori là {score} điểm! [{rank}]{ext}\nVuốt xiên khi nướng vừa tới 🍢 #ThankYouYakitori #techgym",
   "shopName": "Thank You Yakitori",
   "skewers": {"reba": "Gan", "negima": "Negima", "momo": "Đùi", "tsukune": "Tsukune", "tebasaki": "Cánh"},
   "startBtn": "MỞ QUÁN",

@@ -44,7 +44,7 @@
   "shareDialog": "แชร์ผลลัพธ์",
   "shareExt": " (ต่อเวลา ×{n})",
   "shareFailed": "แชร์ไม่ได้",
-  "shareText": "ยอดขายวันนี้ที่ร้านยากิโทริ {score} คะแนน! [{rank}]{ext}\nเกมปัดไม้เสียบเมื่อย่างได้ที่พอดี 🍢 #ThankYouYakitori",
+  "shareText": "ยอดขายวันนี้ที่ร้านยากิโทริ {score} คะแนน! [{rank}]{ext}\nเกมปัดไม้เสียบเมื่อย่างได้ที่พอดี 🍢 #ThankYouYakitori #techgym",
   "shopName": "ร้านยากิโทริ",
   "skewers": {"reba": "ตับ", "negima": "เนกิมะ", "momo": "สะโพก", "tsukune": "สึคุเนะ", "tebasaki": "ปีก"},
   "startBtn": "เปิดร้าน",

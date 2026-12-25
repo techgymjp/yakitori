@@ -1037,7 +1037,8 @@
         const SKEWER_KEYS = Object.keys(SKEWER_TYPES);
 
         // ===== 日本語 / 英語 =====
-        const SHARE_URL = 'https://techgym.jp/column/claude-code-game-yakitori/';
+        // シェアする URL は Web 版のゲーム（GitHub Pages）
+        const SHARE_URL = 'https://techgymjp.github.io/yakitori/';
         // 文言は lang/<言語>.js（{name} などに値を差し込む）。ここで関数の形にする
         const LANG_CODES = ['ja', 'en', 'es', 'pt', 'de', 'fr', 'it', 'ko', 'zh-TW', 'id', 'ru', 'vi', 'tr', 'th', 'ar'];
         const fill = (tpl, v) => String(tpl).replace(/\{(\w+)\}/g, (_, k) => (v[k] === undefined ? '' : v[k]));

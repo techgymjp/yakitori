@@ -44,7 +44,7 @@
   "shareDialog": "Compartilhe seu resultado",
   "shareExt": " (prorrogação ×{n})",
   "shareFailed": "Não foi possível compartilhar",
-  "shareText": "Vendi {score} pts no Thank You Yakitori! [{rank}]{ext}\nDeslize os espetinhos quando estiverem no ponto 🍢 #ThankYouYakitori",
+  "shareText": "Vendi {score} pts no Thank You Yakitori! [{rank}]{ext}\nDeslize os espetinhos quando estiverem no ponto 🍢 #ThankYouYakitori #techgym",
   "shopName": "Thank You Yakitori",
   "skewers": {"reba": "Fígado", "negima": "Negima", "momo": "Sobrecoxa", "tsukune": "Tsukune", "tebasaki": "Asinhas"},
   "startBtn": "ABRIR",

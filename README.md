@@ -2,7 +2,9 @@
 
 焼き鳥屋さんのブラウザゲームです。網の上で焼ける串を、**ちょうどいい焼き加減**のときに上へフリックしてお客さんに出します。
 
-`index.html` をブラウザで開くだけで遊べます（Web 版はビルド不要）。Android アプリ版もあります（下記）。
+**Web 版：https://techgymjp.github.io/yakitori/**（GitHub Pages。main に push すると `.github/workflows/pages.yml` で公開）
+
+`index.html` をブラウザで開くだけでも遊べます（Web 版はビルド不要）。Android アプリ版もあります（下記）。
 
 ## あそびかた
 
@@ -21,7 +23,7 @@
 - ミス 5 回で閉店（ゲームオーバー）。売上 50 点ごとに焼けるのが速くなります
 - 指ごとに別々に串をつかめるので、両手の親指で遊べます
 - 15 言語に対応（日本語・英語・スペイン語・ポルトガル語・ドイツ語・フランス語・イタリア語・韓国語・中国語（繁体字）・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語）。端末の言語で自動選択し、トップ画面・結果画面の一覧で切り替え（`?lang=ko` などでも指定可）。アラビア語は右から左の表示。文言は `lang/<言語>.js`
-- 結果画面からシェアできます（シェア文には紹介記事 https://techgym.jp/column/claude-code-game-yakitori/ が入ります）
+- 結果画面からシェアできます（シェア文には Web 版のゲーム https://techgymjp.github.io/yakitori/ とハッシュタグ #techgym が入ります）
 - ベスト記録は端末に保存されます
 - Web 版のトップ画面と「あそびかた」に、Android アプリ版（Google Play）へのリンク（新しいタブで開く）。アプリの中には入れていません（下記）
 
@@ -61,7 +63,7 @@
 
 **Web 版だけの部分**：Google Play へのリンクなど Web 版だけの部分は、`<!-- web-only -->` … `<!-- /web-only -->`（HTML）、`// web-only:start` … `// web-only:end`（JS）、`/* web-only:start */` … `/* web-only:end */`（CSS）で囲んでいます。
 アプリ用のビルド `npm run build:app`（`APP_BUILD=1`）では、この範囲を取り除き、`play.google.com` などが残っていたらビルドを止めます（ストアへのリンクや端末で隠す処理がアプリに入っていると、iOS の審査で「隠した機能」と見られるため）。
-Web 版の公開（Vercel）は従来どおり `npm run build` です。
+Web 版の公開（GitHub Pages）は `npm run build` です。以前の公開先の Vercel（yakitori-chi.vercel.app）も、Google Play・AdMob に登録した URL が切れないよう、そのまま残しています（`vercel.json`）。
 
 ビルドは GitHub Actions（`.github/workflows/android.yml`）で行います。
 

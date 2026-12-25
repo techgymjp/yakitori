@@ -44,7 +44,7 @@
   "shareDialog": "Sonucunu paylaş",
   "shareExt": " (uzatma ×{n})",
   "shareFailed": "Paylaşılamadı",
-  "shareText": "Thank You Yakitori’de bugünkü satışım {score} puan! [{rank}]{ext}\nŞişleri tam kıvamında kaydır 🍢 #ThankYouYakitori",
+  "shareText": "Thank You Yakitori’de bugünkü satışım {score} puan! [{rank}]{ext}\nŞişleri tam kıvamında kaydır 🍢 #ThankYouYakitori #techgym",
   "shopName": "Thank You Yakitori",
   "skewers": {"reba": "Ciğer", "negima": "Negima", "momo": "But", "tsukune": "Tsukune", "tebasaki": "Kanat"},
   "startBtn": "AÇ",

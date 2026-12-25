@@ -44,7 +44,7 @@
   "shareDialog": "Share your result",
   "shareExt": " (extended {n}×)",
   "shareFailed": "Could not share",
-  "shareText": "I made {score} pts in sales at Thank You Yakitori! [{rank}]{ext}\nFlick the skewers when they’re grilled just right 🍢 #ThankYouYakitori",
+  "shareText": "I made {score} pts in sales at Thank You Yakitori! [{rank}]{ext}\nFlick the skewers when they’re grilled just right 🍢 #ThankYouYakitori #techgym",
   "shopName": "Thank You Yakitori",
   "skewers": {"reba": "Liver", "negima": "Negima", "momo": "Thigh", "tsukune": "Tsukune", "tebasaki": "Wings"},
   "startBtn": "OPEN",

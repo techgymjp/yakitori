@@ -44,7 +44,7 @@
   "shareDialog": "結果をシェア",
   "shareExt": "（延長{n}回）",
   "shareFailed": "シェアできませんでした",
-  "shareText": "さんきゅうやきとりで本日の売上{score}点！【{rank}】{ext}\n焼き加減を見極めて串をフリックするゲーム🍢 #さんきゅうやきとり",
+  "shareText": "さんきゅうやきとりで本日の売上{score}点！【{rank}】{ext}\n焼き加減を見極めて串をフリックするゲーム🍢 #さんきゅうやきとり #techgym",
   "shopName": "さんきゅうやきとり",
   "skewers": {"reba": "レバー", "negima": "ねぎま", "momo": "もも", "tsukune": "つくね", "tebasaki": "手羽先"},
   "startBtn": "開店",

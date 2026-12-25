@@ -44,7 +44,7 @@
   "shareDialog": "分享結果",
   "shareExt": "（延長 {n} 次）",
   "shareFailed": "無法分享",
-  "shareText": "我在三Q烤雞串的今日營業額是 {score} 分！【{rank}】{ext}\n看準火候把雞串滑出去的遊戲 🍢 #ThankYouYakitori",
+  "shareText": "我在三Q烤雞串的今日營業額是 {score} 分！【{rank}】{ext}\n看準火候把雞串滑出去的遊戲 🍢 #ThankYouYakitori #techgym",
   "shopName": "三Q烤雞串",
   "skewers": {"reba": "雞肝", "negima": "蔥雞串", "momo": "雞腿肉", "tsukune": "雞肉丸", "tebasaki": "雞翅"},
   "startBtn": "開店",

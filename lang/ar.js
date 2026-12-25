@@ -45,7 +45,7 @@
   "shareDialog": "شارك نتيجتك",
   "shareExt": " (تمديد ×{n})",
   "shareFailed": "تعذّرت المشاركة",
-  "shareText": "حققت {score} نقطة من المبيعات في شواية ياكيتوري! [{rank}]{ext}\nاسحب الأسياخ عندما تُشوى بالقدر المناسب 🍢 #ThankYouYakitori",
+  "shareText": "حققت {score} نقطة من المبيعات في شواية ياكيتوري! [{rank}]{ext}\nاسحب الأسياخ عندما تُشوى بالقدر المناسب 🍢 #ThankYouYakitori #techgym",
   "shopName": "شواية ياكيتوري",
   "skewers": {"reba": "كبدة", "negima": "نيغيما", "momo": "فخذ", "tsukune": "تسوكوني", "tebasaki": "أجنحة"},
   "startBtn": "افتح المحل",

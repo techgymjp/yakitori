@@ -44,7 +44,7 @@
   "shareDialog": "Bagikan hasilmu",
   "shareExt": " (perpanjangan ×{n})",
   "shareFailed": "Gagal membagikan",
-  "shareText": "Penjualanku di Thank You Yakitori {score} poin! [{rank}]{ext}\nUsap sate saat matangnya pas 🍢 #ThankYouYakitori",
+  "shareText": "Penjualanku di Thank You Yakitori {score} poin! [{rank}]{ext}\nUsap sate saat matangnya pas 🍢 #ThankYouYakitori #techgym",
   "shopName": "Thank You Yakitori",
   "skewers": {"reba": "Hati", "negima": "Negima", "momo": "Paha", "tsukune": "Tsukune", "tebasaki": "Sayap"},
   "startBtn": "BUKA",

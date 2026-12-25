@@ -44,7 +44,7 @@
   "shareDialog": "Поделиться результатом",
   "shareExt": " (продление ×{n})",
   "shareFailed": "Не удалось поделиться",
-  "shareText": "Моя выручка в «Якитори-гриль» — {score} очк.! [{rank}]{ext}\nСмахивайте шашлычки, когда они прожарены в самый раз 🍢 #ThankYouYakitori",
+  "shareText": "Моя выручка в «Якитори-гриль» — {score} очк.! [{rank}]{ext}\nСмахивайте шашлычки, когда они прожарены в самый раз 🍢 #ThankYouYakitori #techgym",
   "shopName": "Якитори-гриль",
   "skewers": {"reba": "Печень", "negima": "Нэгима", "momo": "Бедро", "tsukune": "Цукунэ", "tebasaki": "Крылышки"},
   "startBtn": "ОТКРЫТЬ",
