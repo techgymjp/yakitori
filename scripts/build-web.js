@@ -7,6 +7,8 @@ const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 const items = ['index.html', 'ads.js', 'fonts', 'lang', ...fs.readdirSync(root).filter((f) => f.endsWith('.mp3'))];
+// SNS でシェアしたときの画像（OGP）は Web 版だけに入れる
+if (process.env.APP_BUILD !== '1') items.push('ogp.jpg');
 for (const item of items) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
